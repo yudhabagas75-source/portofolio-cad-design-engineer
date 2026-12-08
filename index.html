@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bagas Yudhanto | CAD Design Engineer Portfolio</title>
+
+    <!-- Google Fonts: Inter & JetBrains Mono for technical specifications -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration for Fonts, Colors, and Dark Mode -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cad: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c192c',
+                            950: '#060d18',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Three.js Library for Interactive 3D CAD Part Viewer -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="font-sans antialiased bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden selection:bg-sky-500 selection:text-white">
+
+    <!-- Technical CAD Grid Background Layer -->
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-40 dark:opacity-20 bg-[linear-gradient(to_right,#94a3b833_1px,transparent_1px),linear-gradient(to_bottom,#94a3b833_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+
+    <!-- =================================================================== -->
+    <!-- NAVIGATION BAR                                                      -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Identity -->
+                <a href="#beranda" class="flex items-center gap-3 group rounded-xl p-1 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">
+                        <!-- Isometric CAD Cube SVG -->
+                        <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 5 9-5" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 12v10" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-none">BAGAS YUDHANTO</span>
+                        <span class="block text-[11px] font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 mt-1">CAD Design Engineer</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#beranda" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-sky-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-sky-400 dark:hover:bg-slate-800/70 transition-colors">Beranda</a>
+                    <a href="#keahlian" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-sky-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-sky-400 dark:hover:bg-slate-800/70 transition-colors">Software & Keahlian</a>
+                    <a href="#portofolio" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-sky-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-sky-400 dark:hover:bg-slate-800/70 transition-colors">Portofolio Part</a>
+                    <a href="#proses" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-sky-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-sky-400 dark:hover:bg-slate-800/70 transition-colors">Alur Kerja</a>
+                    <a href="#kontak" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-sky-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-sky-400 dark:hover:bg-slate-800/70 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Action Controls -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Dark / Light Theme Switcher -->
+                    <button id="themeToggleBtn" type="button" aria-label="Ubah Tema Tampilan" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition-colors">
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg id="sunIcon" class="w-5 h-5 block dark:block hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                        </svg>
+                        <!-- Moon Icon (shown in light mode) -->
+                        <svg id="moonIcon" class="w-5 h-5 dark:hidden block text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+
+                    <!-- Primary CTA -->
+                    <a href="#kontak" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold shadow-md shadow-sky-600/25 transition-all">
+                        <span>Diskusi Proyek</span>
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Buka Menu Navigasi" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Navigation -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+                <a href="#beranda" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Beranda</a>
+                <a href="#keahlian" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Software & Keahlian</a>
+                <a href="#portofolio" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Portofolio Part (2D & 3D)</a>
+                <a href="#proses" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Alur Kerja Desain</a>
+                <a href="#kontak" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-slate-800">Hubungi Saya</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- =================================================================== -->
+        <!-- HERO SECTION WITH LIVE INTERACTIVE 3D CAD VIEWPORT                  -->
+        <!-- =================================================================== -->
+        <section id="beranda" class="pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                    <!-- Hero Text Column -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-300 text-xs sm:text-sm font-medium">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                            </span>
+                            <span>Siap Berkolaborasi untuk Proyek Manufaktur & Desain CAD</span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                                // Mechanical & Industrial Drafting Specialist
+                            </p>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+                                Halo, Saya <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-blue-500 to-cyan-400">Bagas Yudhanto</span>
+                            </h1>
+                        </div>
+
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+                            Seorang <strong class="text-slate-900 dark:text-white font-semibold">CAD Design Engineer</strong> yang merancang komponen mekanikal presisi, gambar kerja 2D standar manufaktur, hingga pemodelan 3D *solid & assembly* menggunakan <span class="font-semibold text-sky-600 dark:text-sky-400">AutoCAD</span>, <span class="font-semibold text-sky-600 dark:text-sky-400">ZWCAD</span>, dan <span class="font-semibold text-sky-600 dark:text-sky-400">CATIA V5</span>.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="#portofolio" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-sky-600/25 transition-all hover:-translate-y-0.5">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                                </svg>
+                                <span>Lihat Portofolio Part</span>
+                            </a>
+                            <button id="copyEmailHeroBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base border border-slate-300 dark:border-slate-700 shadow-sm transition-all">
+                                <svg class="w-5 h-5 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                                <span>Salin Email</span>
+                            </button>
+                        </div>
+
+                        <!-- Engineering Metrics -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800/80">
+                            <div class="p-3 rounded-xl bg-white/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+                                <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-mono">3</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Platform CAD Utama</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+                                <p class="text-2xl sm:text-3xl font-extrabold text-sky-600 dark:text-sky-400 font-mono">2D & 3D</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Drafting & Modeling</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+                                <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-mono">ISO</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Standar GD&T Presisi</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Interactive 3D CAD Workstation Preview -->
+                    <div class="lg:col-span-6">
+                        <div class="rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/80 shadow-2xl shadow-sky-950/30">
+                            <!-- CAD Window Top Bar -->
+                            <div class="flex items-center justify-between px-4 py-3 bg-slate-800/90 border-b border-slate-700/80">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-400/90"></span>
+                                    <span id="heroViewportTitle" class="ml-2 text-xs font-mono text-slate-300 truncate">CATIA_V5_VIEWPORT :: BY-CAT-001_SpurGear.CATPart</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 font-mono text-[10px] border border-sky-500/30">INTERAKTIF 3D</span>
+                            </div>
+
+                            <!-- 3D Canvas Container -->
+                            <div class="relative w-full h-80 sm:h-96 bg-gradient-to-b from-slate-900 via-[#0d1b2a] to-slate-950 cursor-grab active:cursor-grabbing select-none">
+                                <canvas id="hero3DCanvas" class="w-full h-full block"></canvas>
+
+                                <!-- HUD Overlay: Top-Left Specs -->
+                                <div class="absolute top-3 left-3 pointer-events-none space-y-1">
+                                    <div class="px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-sm border border-slate-700/60 text-[11px] font-mono text-sky-300">
+                                        <span class="text-slate-400">PART:</span> <span id="heroHudPartName">Spur Transmission Gear</span>
+                                    </div>
+                                    <div class="px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-sm border border-slate-700/60 text-[11px] font-mono text-emerald-300">
+                                        <span class="text-slate-400">MAT:</span> <span id="heroHudMat">SCM415 Alloy Steel</span>
+                                    </div>
+                                </div>
+
+                                <!-- HUD Overlay: Bottom-Left Drag Hint -->
+                                <div class="absolute bottom-3 left-3 pointer-events-none flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-950/70 border border-slate-700/60 text-[11px] text-slate-300">
+                                    <svg class="w-3.5 h-3.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                    </svg>
+                                    <span>Geser untuk memutar objek 3D</span>
+                                </div>
+
+                                <!-- HUD Overlay: Bottom-Right Axis Triad SVG -->
+                                <div class="absolute bottom-3 right-3 pointer-events-none w-14 h-14 rounded-xl bg-slate-950/60 border border-slate-700/50 flex items-center justify-center">
+                                    <svg class="w-11 h-11" viewBox="0 0 50 50">
+                                        <line x1="25" y1="28" x2="25" y2="8" stroke="#38bdf8" stroke-width="2" />
+                                        <text x="27" y="12" fill="#38bdf8" font-size="8" font-family="monospace">Z</text>
+                                        <line x1="25" y1="28" x2="43" y2="36" stroke="#f43f5e" stroke-width="2" />
+                                        <text x="41" y="44" fill="#f43f5e" font-size="8" font-family="monospace">X</text>
+                                        <line x1="25" y1="28" x2="8" y2="38" stroke="#10b981" stroke-width="2" />
+                                        <text x="4" y="45" fill="#10b981" font-size="8" font-family="monospace">Y</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Viewport Control Bar -->
+                            <div class="p-3 bg-slate-800/80 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-2">
+                                <!-- Part Selector -->
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" data-hero-part="gear" class="hero-part-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-600 text-white transition-colors">Spur Gear</button>
+                                    <button type="button" data-hero-part="flange" class="hero-part-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-700/80 text-slate-300 hover:bg-slate-700 transition-colors">Pipe Flange</button>
+                                    <button type="button" data-hero-part="bracket" class="hero-part-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-700/80 text-slate-300 hover:bg-slate-700 transition-colors">L-Bracket</button>
+                                    <button type="button" data-hero-part="manifold" class="hero-part-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-700/80 text-slate-300 hover:bg-slate-700 transition-colors">Manifold</button>
+                                </div>
+                                <!-- Shading Toggle -->
+                                <button id="heroWireframeBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900 hover:bg-slate-700 text-sky-300 border border-slate-600 transition-colors">
+                                    Mode: Solid + Edges
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SOFTWARE & KEAHLIAN TEKNIK SECTION                                  -->
+        <!-- =================================================================== -->
+        <section id="keahlian" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl">
+                    <span class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">// CAD Software Stack & Competencies</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        Keahlian Software & Standar Desain
+                    </h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-300 text-base">
+                        Kombinasi penguasaan platform 2D drafting dan 3D parametric modeling untuk menghasilkan dokumentasi teknik yang siap produksi di lantai manufaktur.
+                    </p>
+                </div>
+
+                <!-- 3 Primary CAD Software Cards -->
+                <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- CATIA V5 Card -->
+                    <div class="group rounded-2xl p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500/60 shadow-sm hover:shadow-xl hover:shadow-sky-500/10 transition-all">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-blue-600/10 dark:bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-600 dark:text-blue-400 font-mono font-bold text-sm">
+                                V5
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-300 border border-blue-500/20">3D Solid & Assembly</span>
+                        </div>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900 dark:text-white">CATIA V5</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Perancangan komponen 3D kompleks dengan pendekatan parametrik, manajemen *multi-part assembly*, serta pembuatan *generative drafting* yang terhubung langsung dengan model 3D.
+                        </p>
+                        <ul class="mt-5 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Part Design & Parametric Modeling</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Assembly Design & Constraint Check</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Generative Shape Design (Surface)</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Export Manufaktur (.CATPart, .STEP, .IGES)</li>
+                        </ul>
+                    </div>
+
+                    <!-- AutoCAD Card -->
+                    <div class="group rounded-2xl p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500/60 shadow-sm hover:shadow-xl hover:shadow-rose-500/10 transition-all">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-rose-600/10 dark:bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-600 dark:text-rose-400 font-mono font-bold text-sm">
+                                AC
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-300 border border-rose-500/20">2D & 3D Drafting</span>
+                        </div>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900 dark:text-white">AutoCAD</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Penyusunan gambar teknik 2D berpresisi tinggi, proyeksi ortogonal, potongan penampang (*section view*), anotasi GD&T, hingga layout perakitan industri.
+                        </p>
+                        <ul class="mt-5 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Detailed Fabrication & Shop Drawings</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Standar GD&T (ISO 1101 / ASME Y14.5)</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Dynamic Blocks & Layer Management</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Native Format (.DWG, .DXF, Plot PDF)</li>
+                        </ul>
+                    </div>
+
+                    <!-- ZWCAD Card -->
+                    <div class="group rounded-2xl p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 transition-all">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-600/10 dark:bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-mono font-bold text-sm">
+                                ZW
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">Production 2D CAD</span>
+                        </div>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900 dark:text-white">ZWCAD</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Drafting cepat dan efisien untuk dokumen produksi massal, *sheet metal flat pattern* untuk pemotongan laser CNC, *jig & fixture layout*, serta *Bill of Materials* (BOM).
+                        </p>
+                        <ul class="mt-5 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Sheet Metal Nesting & Bend Line Layout</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>CNC Machining & Fixture Baseplate Drafting</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Smart Dimensioning & BOM Table Automation</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Kompatibilitas Penuh DWG/DXF</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Technical Engineering Competencies Pills -->
+                <div class="mt-8 p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-2.5">
+                    <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-2">Kompetensi Teknik:</span>
+                    <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">GD&T (ISO / ASME)</span>
+                    <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Design for Manufacturing (DFM)</span>
+                    <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Toleransi Suaian (ISO 286)</span>
+                    <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Sheet Metal Bending & K-Factor</span>
+                    <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">CNC Milling & Turning Readiness</span>
+                    <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Reverse Engineering</span>
+                    <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Bill of Materials (BOM)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PORTFOLIO GALLERY: 2D & 3D DESIGNED PARTS                           -->
+        <!-- =================================================================== -->
+        <section id="portofolio" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header & Interactive Filter Controls -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <span class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">// Designed Parts & Technical Drawings</span>
+                        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                            Portofolio Komponen & Part
+                        </h2>
+                        <p class="mt-3 text-slate-600 dark:text-slate-300 text-base">
+                            Kumpulan komponen mekanikal 2D dan 3D yang dirancang oleh Bagas Yudhanto. Klik <strong class="text-slate-900 dark:text-white">Inspeksi CAD</strong> pada tiap kartu untuk memutar model 3D atau melihat detail blueprint 2D interaktif.
+                        </p>
+                    </div>
+
+                    <!-- Filter Toolbar -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <!-- Dimension Filter -->
+                        <div class="inline-flex p-1 rounded-xl bg-slate-200/80 dark:bg-slate-900 border border-slate-300/70 dark:border-slate-800">
+                            <button type="button" data-filter-dim="all" class="dim-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-600 text-white shadow-sm transition-all">Semua</button>
+                            <button type="button" data-filter-dim="3D" class="dim-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">3D Modeling</button>
+                            <button type="button" data-filter-dim="2D" class="dim-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">2D Drawing</button>
+                        </div>
+
+                        <!-- Software Filter -->
+                        <div class="inline-flex p-1 rounded-xl bg-slate-200/80 dark:bg-slate-900 border border-slate-300/70 dark:border-slate-800 overflow-x-auto">
+                            <button type="button" data-filter-sw="all" class="sw-filter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 dark:bg-slate-700 text-white transition-all">Semua SW</button>
+                            <button type="button" data-filter-sw="CATIA V5" class="sw-filter-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">CATIA V5</button>
+                            <button type="button" data-filter-sw="AutoCAD" class="sw-filter-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">AutoCAD</button>
+                            <button type="button" data-filter-sw="ZWCAD" class="sw-filter-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">ZWCAD</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Count Indicator -->
+                <div class="mt-6 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+                    <span id="portfolioCountText">Menampilkan 8 dari 8 komponen desain</span>
+                    <span class="hidden sm:inline">Satuan standar: mm (Metrik ISO)</span>
+                </div>
+
+                <!-- Portfolio Grid (Populated via JavaScript) -->
+                <div id="portfolioGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Dynamic cards rendered by script -->
+                </div>
+
+                <!-- Empty State (if filters yield no items) -->
+                <div id="emptyPortfolioState" class="hidden mt-10 p-10 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center">
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Tidak ada komponen yang cocok dengan kombinasi filter saat ini.</p>
+                    <button id="resetFilterBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors">Reset Filter</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- ENGINEERING WORKFLOW SECTION                                        -->
+        <!-- =================================================================== -->
+        <section id="proses" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">// Engineering Design Process</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        Alur Kerja Perancangan Presisi
+                    </h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-300 text-base">
+                        Setiap komponen dirancang secara sistematis untuk memastikan keakuratan fungsi, kemudahan manufaktur, serta efisiensi biaya produksi.
+                    </p>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Step 1 -->
+                    <div class="relative p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 font-mono font-bold text-sm border border-sky-500/20">01</span>
+                        <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">Spesifikasi & Konsep</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Menganalisis fungsi mekanikal, beban kerja, pemilihan material, serta batasan ruang perakitan dari sketsa awal atau sampel fisik.
+                        </p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="relative p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono font-bold text-sm border border-blue-500/20">02</span>
+                        <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">3D Modeling (CATIA V5)</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Membangun model solid parametrik & assembly, pengecekan interferensi (*clash analysis*), serta validasi geometri komponen.
+                        </p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="relative p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 font-mono font-bold text-sm border border-rose-500/20">03</span>
+                        <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">2D Drafting & GD&T</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Menyusun gambar kerja rinci di AutoCAD & ZWCAD dengan proyeksi ortogonal, toleransi dimensi/geometri, dan simbol kekasaran permukaan.
+                        </p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="relative p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono font-bold text-sm border border-emerald-500/20">04</span>
+                        <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">Final Release & BOM</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Menyerahkan paket file manufaktur lengkap (.DWG, .DXF, .STEP, .CATPart, PDF) beserta *Bill of Materials* siap produksi CNC/fabrikasi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- CONTACT SECTION                                                     -->
+        <!-- =================================================================== -->
+        <section id="kontak" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Contact Info Column -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">// Get in Touch</span>
+                            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                                Mari Wujudkan Desain Komponen Anda
+                            </h2>
+                            <p class="mt-3 text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+                                Tertarik untuk berdiskusi mengenai perancangan part 2D/3D, konversi gambar teknis, atau peluang karier sebagai CAD Design Engineer? Jangan ragu untuk menghubungi saya.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Email Card with Copy Button -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-11 h-11 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-mono text-slate-500 dark:text-slate-400">EMAIL PROFESIONAL</p>
+                                        <p id="contactEmailText" class="text-sm font-semibold text-slate-900 dark:text-white truncate">bagas.yudhanto.cad@email.com</p>
+                                    </div>
+                                </div>
+                                <button id="copyEmailContactBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 shrink-0 transition-colors">
+                                    Salin
+                                </button>
+                            </div>
+
+                            <!-- Availability & Location Card -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400">LOKASI & KETERSEDIAAN</p>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">Indonesia • Tersedia Onsite & Remote</p>
+                                </div>
+                            </div>
+
+                            <!-- Supported File Deliverables -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400">FORMAT DELIVERABLES</p>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">.CATPart, .CATProduct, .DWG, .DXF, .STEP, .PDF</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Column -->
+                    <div class="lg:col-span-7">
+                        <form id="contactForm" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="senderName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Nama Lengkap</label>
+                                    <input id="senderName" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all">
+                                </div>
+                                <div>
+                                    <label for="senderEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Email</label>
+                                    <input id="senderEmail" type="email" required placeholder="nama@perusahaan.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="projectType" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Kebutuhan Desain</label>
+                                    <select id="projectType" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all">
+                                        <option value="3D Part & Assembly (CATIA V5)">3D Part & Assembly (CATIA V5)</option>
+                                        <option value="2D Technical Drawing (AutoCAD)">2D Technical Drawing (AutoCAD)</option>
+                                        <option value="2D Production / Sheet Metal (ZWCAD)">2D Production / Sheet Metal (ZWCAD)</option>
+                                        <option value="Konversi 2D ke 3D / Reverse Engineering">Konversi 2D ke 3D / Reverse Engineering</option>
+                                        <option value="Peluang Kerja / Rekrutmen">Peluang Kerja / Rekrutmen</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="senderCompany" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Perusahaan / Instansi (Opsional)</label>
+                                    <input id="senderCompany" type="text" placeholder="PT Manufaktur Presisi" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="projectMessage" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Detail Proyek atau Pesan</label>
+                                <textarea id="projectMessage" rows="4" required placeholder="Jelaskan spesifikasi komponen, target software, atau jadwal yang dibutuhkan..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm shadow-lg shadow-sky-600/25 transition-all">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                </svg>
+                                <span>Kirim Pesan ke Bagas Yudhanto</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- FOOTER                                                              -->
+    <!-- =================================================================== -->
+    <footer class="relative z-10 border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/90 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Bagas Yudhanto <span class="font-normal text-slate-500 dark:text-slate-400">— CAD Design Engineer</span></p>
+            </div>
+            <p class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                AutoCAD • ZWCAD • CATIA V5 | &copy; 2026 Hak Cipta Dilindungi.
+            </p>
+        </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- INTERACTIVE CAD INSPECTOR MODAL (3D VIEWER & 2D BLUEPRINT VIEWER)   -->
+    <!-- =================================================================== -->
+    <div id="cadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col">
+
+            <!-- Modal Header -->
+            <div class="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 py-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="modalPartNo" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">BY-CAT-001</span>
+                        <span id="modalDimensionBadge" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">3D Modeling</span>
+                        <span id="modalSoftwareBadge" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">CATIA V5</span>
+                    </div>
+                    <h3 id="modalTitle" class="mt-1 text-lg sm:text-xl font-bold text-slate-900 dark:text-white truncate">Nama Komponen</h3>
+                </div>
+                <button id="closeModalBtn" type="button" aria-label="Tutup Inspektor" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Interactive Viewer Panel (3D WebGL OR 2D SVG Blueprint) -->
+                <div class="lg:col-span-8 flex flex-col gap-3">
+                    <!-- 3D Viewer Wrapper -->
+                    <div id="modal3DWrapper" class="hidden rounded-2xl overflow-hidden bg-slate-950 border border-slate-700/80">
+                        <div class="relative w-full h-72 sm:h-96 cursor-grab active:cursor-grabbing select-none">
+                            <canvas id="modal3DCanvas" class="w-full h-full block"></canvas>
+                            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-[11px] font-mono text-sky-300 pointer-events-none">
+                                3D INSPECTOR • Geser untuk memutar
+                            </div>
+                        </div>
+                        <!-- 3D Controls -->
+                        <div class="p-3 bg-slate-900 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" data-cam-view="iso" class="modal-cam-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-sky-600 text-slate-200 hover:text-white transition-colors">Isometrik</button>
+                                <button type="button" data-cam-view="front" class="modal-cam-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-sky-600 text-slate-200 hover:text-white transition-colors">Depan (XY)</button>
+                                <button type="button" data-cam-view="top" class="modal-cam-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-sky-600 text-slate-200 hover:text-white transition-colors">Atas (XZ)</button>
+                                <button type="button" data-cam-view="side" class="modal-cam-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-sky-600 text-slate-200 hover:text-white transition-colors">Samping (YZ)</button>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button id="modalWireframeBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-sky-600/20 hover:bg-sky-600/40 text-sky-300 border border-sky-500/30 transition-colors">Wireframe: OFF</button>
+                                <button id="modalAutoRotateBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/30 transition-colors">Rotasi: ON</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2D Blueprint Viewer Wrapper -->
+                    <div id="modal2DWrapper" class="hidden rounded-2xl overflow-hidden bg-[#0a192f] border border-slate-700/80">
+                        <div id="blueprintViewport" class="relative w-full h-72 sm:h-96 overflow-auto flex items-center justify-center p-4 bg-[linear-gradient(to_right,#1e3a5f55_1px,transparent_1px),linear-gradient(to_bottom,#1e3a5f55_1px,transparent_1px)] bg-[size:20px_20px]">
+                            <div id="modal2DSvgContainer" class="w-full max-w-2xl transition-transform duration-200 origin-center">
+                                <!-- Dynamic 2D Technical Drawing SVG injected here -->
+                            </div>
+                        </div>
+                        <!-- 2D CAD Layer & Zoom Controls -->
+                        <div class="p-3 bg-slate-900 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[11px] font-mono text-slate-400">LAYER:</span>
+                                <button id="toggleDimLayerBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-amber-500/20 text-amber-300 border border-amber-500/40 transition-colors">Dimensi: ON</button>
+                                <button id="toggleCenterLayerBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-rose-500/20 text-rose-300 border border-rose-500/40 transition-colors">Centerline: ON</button>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button id="zoomOut2DBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-200">-</button>
+                                <span id="zoomLevelText" class="text-xs font-mono text-slate-300 w-12 text-center">100%</span>
+                                <button id="zoomIn2DBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-200">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Specifications Sidebar -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <h4 class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">Spesifikasi Teknis</h4>
+                        <dl class="space-y-2.5 text-sm">
+                            <div class="flex justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+                                <dt class="text-slate-500 dark:text-slate-400">Perancang</dt>
+                                <dd class="font-semibold text-slate-900 dark:text-white text-right">Bagas Yudhanto</dd>
+                            </div>
+                            <div class="flex justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+                                <dt class="text-slate-500 dark:text-slate-400">Software</dt>
+                                <dd id="specSoftware" class="font-semibold text-slate-900 dark:text-white text-right">-</dd>
+                            </div>
+                            <div class="flex justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+                                <dt class="text-slate-500 dark:text-slate-400">Material</dt>
+                                <dd id="specMaterial" class="font-mono text-xs font-semibold text-slate-900 dark:text-white text-right">-</dd>
+                            </div>
+                            <div class="flex justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+                                <dt class="text-slate-500 dark:text-slate-400">Toleransi</dt>
+                                <dd id="specTolerance" class="font-mono text-xs font-semibold text-slate-900 dark:text-white text-right">-</dd>
+                            </div>
+                            <div class="flex justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+                                <dt class="text-slate-500 dark:text-slate-400">Manufaktur</dt>
+                                <dd id="specProcess" class="text-xs font-semibold text-slate-900 dark:text-white text-right">-</dd>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <dt class="text-slate-500 dark:text-slate-400">Format File</dt>
+                                <dd id="specFormats" class="font-mono text-xs font-semibold text-sky-600 dark:text-sky-400 text-right">-</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                        <h4 class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold mb-2">Catatan Desain</h4>
+                        <p id="specDescription" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOAST NOTIFICATION (Replaces browser alert())                       -->
+    <!-- =================================================================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- =================================================================== -->
+    <!-- APPLICATION JAVASCRIPT                                              -->
+    <!-- =================================================================== -->
+    <script>
+        /**
+         * =====================================================================
+         * DATA PORTOFOLIO KOMPONEN & PART - BAGAS YUDHANTO
+         * Mencakup desain 3D (CATIA V5) dan gambar teknik 2D (AutoCAD & ZWCAD).
+         * =====================================================================
+         */
+        const PORTFOLIO_PARTS = [
+            {
+                id: 'spur-gear',
+                partNo: 'BY-CAT-001',
+                title: 'Precision Spur Transmission Gear',
+                dimension: '3D',
+                software: 'CATIA V5',
+                geometryType: 'gear',
+                material: 'SCM415 Alloy Steel',
+                tolerance: 'ISO 1328 Grade 6',
+                process: 'CNC Gear Hobbing & Grinding',
+                formats: '.CATPart, .STEP, .IGES',
+                summary: 'Roda gigi lurus 16 gigi dengan profil involute, keyway hub presisi, dan relief holes pengurang inersia.',
+                description: 'Dirancang di CATIA V5 menggunakan relasi parametrik (Module 3.0, Pressure Angle 20°) untuk memudahkan variasi rasio transmisi. Dilengkapi lubang pengurang massa dan alur pasak standar DIN 6885.'
+            },
+            {
+                id: 'pipe-flange',
+                partNo: 'BY-CAT-002',
+                title: 'High-Pressure Pipe Flange Coupling',
+                dimension: '3D',
+                software: 'CATIA V5',
+                geometryType: 'flange',
+                material: 'SUS 304 Stainless Steel',
+                tolerance: 'ANSI B16.5 Class 150',
+                process: 'CNC Turning & Multi-Axis Drilling',
+                formats: '.CATPart, .STEP, .PDF',
+                summary: 'Flange kopling pipa bertekanan dengan 6 lubang baut simetris (PCD Ø120mm) dan raised face sealing.',
+                description: 'Pemodelan solid 3D kopling pipa dengan leher penguat (*weld neck collar*) dan dudukan gasket *raised face*. Fillet transisi dirancang untuk meminimalkan konsentrasi tegangan pada tekanan fluida tinggi.'
+            },
+            {
+                id: 'l-bracket',
+                partNo: 'BY-CAT-003',
+                title: 'Heavy-Duty Ribbed Mounting Bracket',
+                dimension: '3D',
+                software: 'CATIA V5',
+                geometryType: 'bracket',
+                material: 'S45C Carbon Steel',
+                tolerance: 'ISO 2768-mK / ⊥ 0.05',
+                process: '3-Axis CNC Milling & Deburring',
+                formats: '.CATPart, .CATDrawing, .STEP',
+                summary: 'Braket penopang motor industri berbentuk L dengan rusuk penguat struktural dan slot penyetelan baut.',
+                description: 'Komponen dudukan aktuator yang dirancang dengan rusuk (*structural rib*) untuk menahan beban momen lentur. Radius fillet internal disesuaikan dengan diameter pisau *endmill* standar guna efisiensi proses CNC.'
+            },
+            {
+                id: 'hydraulic-manifold',
+                partNo: 'BY-CAT-004',
+                title: 'Multi-Port Hydraulic Manifold Block',
+                dimension: '3D',
+                software: 'CATIA V5',
+                geometryType: 'manifold',
+                material: 'Al 6061-T6 Anodized',
+                tolerance: '±0.02 mm Port Spacing',
+                process: '5-Axis CNC Machining',
+                formats: '.CATPart, .STEP, .DWG',
+                summary: 'Blok manifold distribusi fluida hidrolik dengan port tekanan utama, saluran silang, dan dudukan katup.',
+                description: 'Dirancang untuk sistem kontrol hidrolik kompak. Setiap port berulir SAE/BSP memiliki jarak dinding aman minimal 6 mm agar tahan terhadap tekanan kerja hingga 210 bar.'
+            },
+            {
+                id: 'shaft-keyway',
+                partNo: 'BY-ACD-101',
+                title: 'Stepped Drive Shaft & Keyway Detail',
+                dimension: '2D',
+                software: 'AutoCAD',
+                blueprintType: 'shaft',
+                material: 'S45C Induction Hardened',
+                tolerance: 'ISO 286 Ø32 k6 / Ra 1.6',
+                process: 'CNC Lathe Turning & Slot Milling',
+                formats: '.DWG, .DXF, .PDF',
+                summary: 'Gambar kerja 2D poros bertingkat lengkap dengan toleransi suaian bantalan, undercut gerinda, dan detail alur pasak.',
+                description: 'Gambar produksi siap manufaktur menggunakan AutoCAD. Mencantumkan proyeksi ortogonal, toleransi konsentrisitas (◎ 0.02 A), simbol kekasaran permukaan pada area dudukan bearing, serta tabel dimensi chamfer.'
+            },
+            {
+                id: 'sheet-metal-enclosure',
+                partNo: 'BY-ZWC-201',
+                title: 'Sheet Metal Enclosure Flat Pattern',
+                dimension: '2D',
+                software: 'ZWCAD',
+                blueprintType: 'sheetmetal',
+                material: 'SPCC Cold Rolled Steel 1.5mm',
+                tolerance: 'ISO 2768-m / K-Factor 0.44',
+                process: 'Fiber Laser Cutting & Press Brake',
+                formats: '.DWG, .DXF (1:1), .PDF',
+                summary: 'Bentangan pelat (flat pattern) boks panel kontrol lengkap dengan garis tekuk 90°, corner relief, dan ventilasi louver.',
+                description: 'Disusun di ZWCAD dengan pemisahan layer tegas antara kontur potong laser (*cut profile*), garis tekuk (*bend line UP/DOWN*), dan anotasi dimensi untuk langsung dibaca mesin CNC laser dan bending.'
+            },
+            {
+                id: 'pump-housing-section',
+                partNo: 'BY-ACD-102',
+                title: 'Centrifugal Pump Housing Section A-A',
+                dimension: '2D',
+                software: 'AutoCAD',
+                blueprintType: 'housing',
+                material: 'FC250 Cast Iron',
+                tolerance: 'ISO 8062 CT8 / Machined ±0.05',
+                process: 'Sand Casting & Finish Boring',
+                formats: '.DWG, .PDF',
+                summary: 'Gambar potongan penuh (Full Section A-A) rumah pompa sentrifugal beserta arsiran material dan profil volute.',
+                description: 'Dokumentasi teknis AutoCAD yang memperlihatkan ketebalan dinding coran, sudut kemiringan (*draft angle* 2°), area pemesinan akhir pada dudukan *mechanical seal*, serta pola lubang baut cover.'
+            },
+            {
+                id: 'cnc-fixture-plate',
+                partNo: 'BY-ZWC-202',
+                title: 'CNC Machining Fixture Baseplate',
+                dimension: '2D',
+                software: 'ZWCAD',
+                blueprintType: 'fixture',
+                material: 'Al 7075-T6 Tooling Plate',
+                tolerance: 'Locating Pin Ø10 H7 (±0.015)',
+                process: 'Precision Milling & Reaming',
+                formats: '.DWG, .DXF, .PDF',
+                summary: 'Layout pelat dasar jig/fixture CNC dengan sistem dimensi koordinat datum X-Y, lubang dowel pin H7, dan grid ulir M10.',
+                description: 'Gambar kerja ZWCAD untuk pembuatan pelat fixture produksi massal. Menggunakan referensi datum tunggal (0,0) agar operator CNC dapat langsung memverifikasi posisi lubang *dowel pin* dan *clamping slot*.'
+            }
+        ];
+
+        /**
+         * =====================================================================
+         * UTILITY: TOAST NOTIFICATION & CLIPBOARD COPY
+         * =====================================================================
+         */
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const colorClass = type === 'success'
+                ? 'bg-slate-900 dark:bg-slate-800 text-white border-emerald-500/50'
+                : 'bg-rose-950 text-rose-100 border-rose-500/50';
+            const dotClass = type === 'success' ? 'bg-emerald-400' : 'bg-rose-400';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${colorClass}`;
+            toast.innerHTML = `
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 ${dotClass}"></span>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function copyTextToClipboard(text) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'fixed';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(`Email "${text}" berhasil disalin ke clipboard.`);
+            } catch (err) {
+                showToast('Gagal menyalin teks secara otomatis.', 'error');
+            }
+        }
+
+        /**
+         * =====================================================================
+         * 2D TECHNICAL CAD BLUEPRINT SVG GENERATOR
+         * Menghasilkan gambar teknik 2D otentik (Proyeksi, Garis Sumbu, Dimensi,
+         * Title Block ISO) dengan layer yang dapat diaktifkan/dinonaktifkan.
+         * =====================================================================
+         */
+        function generate2DBlueprintSVG(type, partNo, title, showTitleBlock = true) {
+            let drawingContent = '';
+
+            if (type === 'shaft') {
+                drawingContent = `
+                    <!-- Main Shaft Geometry -->
+                    <g stroke="#38bdf8" stroke-width="2" fill="#0ea5e915" stroke-linejoin="round">
+                        <!-- Stepped Shaft Outline -->
+                        <path d="M 70 155 L 150 155 L 150 130 L 340 130 L 340 145 L 430 145 L 430 215 L 340 215 L 340 230 L 150 230 L 150 205 L 70 205 Z" />
+                        <!-- Chamfer lines -->
+                        <line x1="78" y1="155" x2="78" y2="205" stroke-width="1.2" />
+                        <line x1="422" y1="145" x2="422" y2="215" stroke-width="1.2" />
+                        <!-- Keyway Slot -->
+                        <rect x="180" y="168" width="125" height="24" rx="12" fill="#0284c735" stroke="#7dd3fc" stroke-width="1.8" />
+                        <!-- Right End Section Circle -->
+                        <circle cx="515" cy="180" r="48" />
+                        <circle cx="515" cy="180" r="32" stroke-dasharray="4 3" stroke-width="1.2" fill="none" />
+                        <!-- Keyway Cutout on Section -->
+                        <path d="M 505 133 L 505 148 L 525 148 L 525 133" fill="#0a192f" stroke="#7dd3fc" stroke-width="1.8" />
+                    </g>
+                    <!-- Centerlines Layer -->
+                    <g class="cad-layer-center" stroke="#fb7185" stroke-width="1" stroke-dasharray="14 4 3 4">
+                        <line x1="45" y1="180" x2="455" y2="180" />
+                        <line x1="515" y1="115" x2="515" y2="245" />
+                        <line x1="455" y1="180" x2="575" y2="180" />
+                    </g>
+                    <!-- Dimensions & GD&T Layer -->
+                    <g class="cad-layer-dim" stroke="#fbbf24" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="11">
+                        <!-- Overall Length -->
+                        <line x1="70" y1="205" x2="70" y2="270" stroke-width="0.8" />
+                        <line x1="430" y1="215" x2="430" y2="270" stroke-width="0.8" />
+                        <line x1="70" y1="262" x2="430" y2="262" stroke-width="1" />
+                        <text x="250" y="256" text-anchor="middle" stroke="none">180.0 ±0.1</text>
+                        <!-- Step Length -->
+                        <line x1="150" y1="130" x2="150" y2="95" stroke-width="0.8" />
+                        <line x1="340" y1="130" x2="340" y2="95" stroke-width="0.8" />
+                        <line x1="150" y1="104" x2="340" y2="104" stroke-width="1" />
+                        <text x="245" y="98" text-anchor="middle" stroke="none">95.0 (BEARING SEAT)</text>
+                        <!-- Diameter Callout -->
+                        <line x1="550" y1="145" x2="585" y2="115" stroke-width="0.9" />
+                        <line x1="585" y1="115" x2="625" y2="115" stroke-width="0.9" />
+                        <text x="588" y="110" stroke="none">Ø32 k6</text>
+                        <!-- GD&T Box -->
+                        <rect x="185" y="55" width="115" height="22" fill="#0a192f" stroke="#fbbf24" stroke-width="1" />
+                        <line x1="212" y1="55" x2="212" y2="77" stroke-width="1" />
+                        <line x1="268" y1="55" x2="268" y2="77" stroke-width="1" />
+                        <text x="198" y="70" text-anchor="middle" stroke="none">◎</text>
+                        <text x="240" y="70" text-anchor="middle" stroke="none">Ø0.02</text>
+                        <text x="284" y="70" text-anchor="middle" stroke="none">A</text>
+                        <text x="72" y="128" stroke="none" font-size="10">Ra 1.6</text>
+                    </g>
+                `;
+            } else if (type === 'sheetmetal') {
+                drawingContent = `
+                    <!-- Flat Pattern Outline -->
+                    <g stroke="#34d399" stroke-width="2" fill="#10b98115" stroke-linejoin="round">
+                        <!-- Cruciform Flat Pattern with Corner Reliefs -->
+                        <path d="M 190 55 L 430 55 L 430 115 L 440 115 L 440 125 L 510 125 L 510 245 L 440 245 L 440 255 L 430 255 L 430 315 L 190 315 L 190 255 L 180 255 L 180 245 L 110 245 L 110 125 L 180 125 L 180 115 L 190 115 Z" />
+                        <!-- Ventilation Slots -->
+                        <rect x="235" y="155" width="60" height="8" rx="4" fill="#0a192f" />
+                        <rect x="235" y="173" width="60" height="8" rx="4" fill="#0a192f" />
+                        <rect x="235" y="191" width="60" height="8" rx="4" fill="#0a192f" />
+                        <rect x="235" y="209" width="60" height="8" rx="4" fill="#0a192f" />
+                        <!-- Circular Cutout for Conduit -->
+                        <circle cx="365" cy="185" r="24" fill="#0a192f" />
+                        <!-- Mounting Holes -->
+                        <circle cx="215" cy="85" r="5" fill="#0a192f" />
+                        <circle cx="405" cy="85" r="5" fill="#0a192f" />
+                        <circle cx="215" cy="285" r="5" fill="#0a192f" />
+                        <circle cx="405" cy="285" r="5" fill="#0a192f" />
+                    </g>
+                    <!-- Bend Lines & Centerlines -->
+                    <g class="cad-layer-center" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="10 5">
+                        <line x1="190" y1="125" x2="430" y2="125" />
+                        <line x1="190" y1="245" x2="430" y2="245" />
+                        <line x1="190" y1="125" x2="190" y2="245" />
+                        <line x1="430" y1="125" x2="430" y2="245" />
+                    </g>
+                    <!-- Dimensions Layer -->
+                    <g class="cad-layer-dim" stroke="#fbbf24" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10.5">
+                        <line x1="110" y1="125" x2="110" y2="35" stroke-width="0.8" />
+                        <line x1="510" y1="125" x2="510" y2="35" stroke-width="0.8" />
+                        <line x1="110" y1="42" x2="510" y2="42" stroke-width="1" />
+                        <text x="310" y="36" text-anchor="middle" stroke="none">FLAT LENGTH 284.6 mm (K=0.44)</text>
+                        <text x="310" y="119" text-anchor="middle" stroke="none" fill="#fda4af">UP 90° R1.5</text>
+                        <text x="310" y="260" text-anchor="middle" stroke="none" fill="#fda4af">UP 90° R1.5</text>
+                        <text x="455" y="188" stroke="none">4x Ø6.5</text>
+                        <text x="365" y="224" text-anchor="middle" stroke="none">Ø38.0</text>
+                    </g>
+                `;
+            } else if (type === 'housing') {
+                drawingContent = `
+                    <!-- Hatch Pattern Definition -->
+                    <defs>
+                        <pattern id="castHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                            <line x1="0" y1="0" x2="0" y2="8" stroke="#38bdf8" stroke-width="1.2" opacity="0.55" />
+                        </pattern>
+                    </defs>
+                    <!-- Left View: Front Volute Profile -->
+                    <g stroke="#38bdf8" stroke-width="2" fill="#0ea5e915">
+                        <circle cx="185" cy="185" r="85" />
+                        <circle cx="185" cy="185" r="56" fill="#0a192f" />
+                        <circle cx="185" cy="185" r="24" />
+                        <!-- Discharge Nozzle Top Right -->
+                        <path d="M 185 100 L 275 100 L 275 145 L 258 145" fill="#0ea5e920" />
+                        <!-- Bolt Circle Holes -->
+                        <circle cx="185" cy="115" r="5" fill="#0a192f" />
+                        <circle cx="255" cy="185" r="5" fill="#0a192f" />
+                        <circle cx="185" cy="255" r="5" fill="#0a192f" />
+                        <circle cx="115" cy="185" r="5" fill="#0a192f" />
+                    </g>
+                    <!-- Right View: Full Section A-A -->
+                    <g stroke="#38bdf8" stroke-width="2">
+                        <!-- Upper Hatched Wall -->
+                        <path d="M 380 100 L 495 100 L 495 140 L 465 140 L 465 162 L 420 162 L 420 130 L 380 130 Z" fill="url(#castHatch)" />
+                        <!-- Lower Hatched Wall -->
+                        <path d="M 380 270 L 495 270 L 495 230 L 465 230 L 465 208 L 420 208 L 420 240 L 380 240 Z" fill="url(#castHatch)" />
+                        <!-- Internal Cavity Edges -->
+                        <line x1="380" y1="130" x2="380" y2="240" stroke-width="1.5" />
+                        <line x1="495" y1="140" x2="495" y2="230" stroke-width="1.5" />
+                        <line x1="420" y1="162" x2="420" y2="208" stroke-width="1.2" stroke-dasharray="4 3" />
+                    </g>
+                    <!-- Centerlines & Section Cut Line -->
+                    <g class="cad-layer-center" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="14 4 3 4">
+                        <line x1="85" y1="185" x2="285" y2="185" />
+                        <line x1="185" y1="75" x2="185" y2="295" stroke-width="1.6" />
+                        <line x1="355" y1="185" x2="530" y2="185" />
+                    </g>
+                    <!-- Dimensions Layer -->
+                    <g class="cad-layer-dim" stroke="#fbbf24" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10.5">
+                        <text x="193" y="84" stroke="none" fill="#fb7185" font-weight="bold">A</text>
+                        <text x="193" y="295" stroke="none" fill="#fb7185" font-weight="bold">A</text>
+                        <text x="438" y="86" text-anchor="middle" stroke="none" font-weight="bold">SECTION A-A</text>
+                        <line x1="380" y1="270" x2="380" y2="302" stroke-width="0.8" />
+                        <line x1="495" y1="270" x2="495" y2="302" stroke-width="0.8" />
+                        <line x1="380" y1="295" x2="495" y2="295" stroke-width="1" />
+                        <text x="438" y="290" text-anchor="middle" stroke="none">76.0 ±0.05</text>
+                        <text x="88" y="110" stroke="none">PCD Ø140</text>
+                        <text x="505" y="122" stroke="none">WALL 8.0</text>
+                    </g>
+                `;
+            } else {
+                // CNC Fixture Baseplate
+                drawingContent = `
+                    <g stroke="#34d399" stroke-width="2" fill="#10b98112">
+                        <!-- Main Tooling Plate -->
+                        <rect x="115" y="75" width="390" height="215" rx="8" />
+                        <!-- Central Precision Pocket -->
+                        <rect x="245" y="135" width="130" height="95" rx="6" fill="#0a192f" stroke="#38bdf8" stroke-width="1.8" />
+                        <!-- Clamping Slots -->
+                        <rect x="145" y="158" width="55" height="16" rx="8" fill="#0a192f" />
+                        <rect x="420" y="158" width="55" height="16" rx="8" fill="#0a192f" />
+                        <rect x="145" y="198" width="55" height="16" rx="8" fill="#0a192f" />
+                        <rect x="420" y="198" width="55" height="16" rx="8" fill="#0a192f" />
+                        <!-- Dowel Pin Holes (H7) -->
+                        <circle cx="165" cy="110" r="9" fill="#0a192f" stroke="#38bdf8" />
+                        <circle cx="455" cy="255" r="9" fill="#0a192f" stroke="#38bdf8" />
+                        <!-- M10 Tapped Grid Holes -->
+                        <circle cx="245" cy="105" r="6" fill="#0a192f" />
+                        <circle cx="310" cy="105" r="6" fill="#0a192f" />
+                        <circle cx="375" cy="105" r="6" fill="#0a192f" />
+                        <circle cx="455" cy="105" r="6" fill="#0a192f" />
+                        <circle cx="165" cy="255" r="6" fill="#0a192f" />
+                        <circle cx="245" cy="255" r="6" fill="#0a192f" />
+                        <circle cx="310" cy="255" r="6" fill="#0a192f" />
+                        <circle cx="375" cy="255" r="6" fill="#0a192f" />
+                    </g>
+                    <!-- Datum & Centerlines -->
+                    <g class="cad-layer-center" stroke="#fb7185" stroke-width="1" stroke-dasharray="10 4 2 4">
+                        <line x1="95" y1="182" x2="525" y2="182" />
+                        <line x1="310" y1="55" x2="310" y2="310" />
+                        <line x1="165" y1="90" x2="165" y2="130" />
+                        <line x1="455" y1="235" x2="455" y2="275" />
+                    </g>
+                    <!-- Coordinate Dimensions Layer -->
+                    <g class="cad-layer-dim" stroke="#fbbf24" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10.5">
+                        <!-- Datum Origin Symbol -->
+                        <circle cx="115" cy="290" r="6" fill="#fbbf24" />
+                        <text x="65" y="305" stroke="none" font-weight="bold">DATUM (0,0)</text>
+                        <!-- Overall Width -->
+                        <line x1="115" y1="75" x2="115" y2="42" stroke-width="0.8" />
+                        <line x1="505" y1="75" x2="505" y2="42" stroke-width="0.8" />
+                        <line x1="115" y1="50" x2="505" y2="50" stroke-width="1" />
+                        <text x="310" y="44" text-anchor="middle" stroke="none">300.00 ±0.05</text>
+                        <!-- Overall Height -->
+                        <line x1="505" y1="75" x2="545" y2="75" stroke-width="0.8" />
+                        <line x1="505" y1="290" x2="545" y2="290" stroke-width="0.8" />
+                        <line x1="538" y1="75" x2="538" y2="290" stroke-width="1" />
+                        <text x="546" y="186" stroke="none">180.0</text>
+                        <!-- Dowel Callout -->
+                        <text x="180" y="114" stroke="none" fill="#7dd3fc">2x Ø10 H7</text>
+                        <text x="310" y="186" text-anchor="middle" stroke="none">POCKET 100x70</text>
+                    </g>
+                `;
+            }
+
+            const titleBlock = showTitleBlock ? `
+                <!-- ISO Standard Drawing Sheet Frame & Title Block -->
+                <rect x="12" y="12" width="616" height="356" fill="none" stroke="#64748b" stroke-width="1.5" />
+                <g transform="translate(388, 314)" font-family="JetBrains Mono, monospace">
+                    <rect x="0" y="0" width="240" height="54" fill="#0f172a" stroke="#64748b" stroke-width="1.2" />
+                    <line x1="0" y1="18" x2="240" y2="18" stroke="#64748b" stroke-width="0.8" />
+                    <line x1="0" y1="36" x2="240" y2="36" stroke="#64748b" stroke-width="0.8" />
+                    <line x1="125" y1="18" x2="125" y2="54" stroke="#64748b" stroke-width="0.8" />
+                    <text x="6" y="12" fill="#38bdf8" font-size="8.5" font-weight="bold">${title.slice(0, 34)}</text>
+                    <text x="6" y="30" fill="#94a3b8" font-size="7.5">DRAWN: BAGAS YUDHANTO</text>
+                    <text x="131" y="30" fill="#e2e8f0" font-size="7.5">NO: ${partNo}</text>
+                    <text x="6" y="48" fill="#94a3b8" font-size="7.5">UNIT: mm | ISO PROJ</text>
+                    <text x="131" y="48" fill="#34d399" font-size="7.5">SCALE 1:1 | REV A</text>
+                </g>
+            ` : '';
+
+            return `
+                <svg viewBox="0 0 640 380" class="w-full h-auto block select-none rounded-xl" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="640" height="380" fill="#0a192f" rx="10" />
+                    ${drawingContent}
+                    ${titleBlock}
+                </svg>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * CARD THUMBNAIL SVG GENERATOR FOR 3D PARTS (Fast, Crisp Isometric Wire)
+         * =====================================================================
+         */
+        function generate3DThumbnailSVG(geometryType) {
+            if (geometryType === 'gear') {
+                return `
+                    <svg viewBox="0 0 320 200" class="w-full h-full block">
+                        <defs>
+                            <radialGradient id="gGlow" cx="50%" cy="50%" r="55%">
+                                <stop offset="0%" stop-color="#0284c7" stop-opacity="0.35" />
+                                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+                        <rect width="320" height="200" fill="#0b1526" />
+                        <circle cx="160" cy="100" r="85" fill="url(#gGlow)" />
+                        <g transform="translate(160,100)" stroke="#38bdf8" stroke-width="1.8" fill="#0ea5e925">
+                            <circle r="54" stroke-dasharray="10 5" stroke-width="8" fill="none" stroke="#38bdf8" />
+                            <circle r="46" fill="#0ea5e922" />
+                            <circle r="22" fill="#0b1526" />
+                            <rect x="-5" y="-26" width="10" height="8" fill="#0b1526" stroke="#7dd3fc" stroke-width="1.4" />
+                            <circle cx="34" cy="0" r="6" fill="#0b1526" />
+                            <circle cx="-34" cy="0" r="6" fill="#0b1526" />
+                            <circle cx="0" cy="34" r="6" fill="#0b1526" />
+                            <circle cx="0" cy="-34" r="6" fill="#0b1526" />
+                        </g>
+                    </svg>
+                `;
+            }
+            if (geometryType === 'flange') {
+                return `
+                    <svg viewBox="0 0 320 200" class="w-full h-full block">
+                        <rect width="320" height="200" fill="#0b1526" />
+                        <g transform="translate(160,105)" stroke="#38bdf8" stroke-width="1.8" fill="#0ea5e922">
+                            <ellipse cx="0" cy="18" rx="76" ry="38" />
+                            <ellipse cx="0" cy="4" rx="76" ry="38" fill="#0c223f" />
+                            <ellipse cx="0" cy="-16" rx="34" ry="17" fill="#0e2a4d" />
+                            <path d="M -34 -16 L -34 4 A 34 17 0 0 0 34 4 L 34 -16" />
+                            <ellipse cx="0" cy="-16" rx="20" ry="10" fill="#0b1526" />
+                            <circle cx="-55" cy="4" r="4.5" fill="#0b1526" />
+                            <circle cx="55" cy="4" r="4.5" fill="#0b1526" />
+                            <circle cx="-28" cy="24" r="4.5" fill="#0b1526" />
+                            <circle cx="28" cy="24" r="4.5" fill="#0b1526" />
+                            <circle cx="-28" cy="-14" r="4.5" fill="#0b1526" />
+                            <circle cx="28" cy="-14" r="4.5" fill="#0b1526" />
+                        </g>
+                    </svg>
+                `;
+            }
+            if (geometryType === 'bracket') {
+                return `
+                    <svg viewBox="0 0 320 200" class="w-full h-full block">
+                        <rect width="320" height="200" fill="#0b1526" />
+                        <g stroke="#38bdf8" stroke-width="1.8" fill="#0ea5e922" stroke-linejoin="round">
+                            <!-- Isometric L-Bracket -->
+                            <polygon points="95,45 145,25 145,115 225,145 175,168 95,135" fill="#0c2340" />
+                            <polygon points="145,25 162,32 162,108 240,137 225,145 145,115" fill="#0ea5e930" />
+                            <!-- Center Structural Rib -->
+                            <polygon points="122,65 122,125 190,152" fill="#38bdf833" stroke="#7dd3fc" />
+                            <circle cx="120" cy="52" r="6" fill="#0b1526" />
+                            <ellipse cx="195" cy="148" rx="9" ry="5" fill="#0b1526" />
+                        </g>
+                    </svg>
+                `;
+            }
+            return `
+                <svg viewBox="0 0 320 200" class="w-full h-full block">
+                    <rect width="320" height="200" fill="#0b1526" />
+                    <g stroke="#38bdf8" stroke-width="1.8" fill="#0ea5e922" stroke-linejoin="round">
+                        <polygon points="160,35 245,75 160,115 75,75" fill="#0ea5e930" />
+                        <polygon points="75,75 160,115 160,168 75,128" fill="#0c223f" />
+                        <polygon points="245,75 160,115 160,168 245,128" fill="#081a30" />
+                        <ellipse cx="160" cy="75" rx="18" ry="9" fill="#0b1526" />
+                        <ellipse cx="118" cy="122" rx="11" ry="14" fill="#0b1526" />
+                        <ellipse cx="202" cy="122" rx="11" ry="14" fill="#0b1526" />
+                    </g>
+                </svg>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * THREE.JS PROCEDURAL 3D MECHANICAL CAD GEOMETRY BUILDER
+         * Membuat model 3D komponen teknik (Spur Gear, Pipe Flange, L-Bracket,
+         * Hydraulic Manifold) dengan material metalik + garis tepi CAD.
+         * =====================================================================
+         */
+        function buildCADPartGroup(partType, wireframeMode = false) {
+            const group = new THREE.Group();
+
+            const metalMaterial = new THREE.MeshStandardMaterial({
+                color: 0x94a3b8,
+                metalness: 0.65,
+                roughness: 0.28,
+                wireframe: wireframeMode
+            });
+
+            const accentMaterial = new THREE.MeshStandardMaterial({
+                color: 0x0ea5e9,
+                metalness: 0.55,
+                roughness: 0.35,
+                wireframe: wireframeMode
+            });
+
+            const darkMachinedMaterial = new THREE.MeshStandardMaterial({
+                color: 0x334155,
+                metalness: 0.7,
+                roughness: 0.4,
+                wireframe: wireframeMode
+            });
+
+            const edgeLineMaterial = new THREE.LineBasicMaterial({
+                color: wireframeMode ? 0x38bdf8 : 0x0f172a,
+                transparent: true,
+                opacity: wireframeMode ? 0.85 : 0.45
+            });
+
+            // Helper to add mesh with crisp technical CAD edge lines
+            function addCadMesh(geometry, material, pos = [0, 0, 0], rot = [0, 0, 0]) {
+                const mesh = new THREE.Mesh(geometry, material);
+                mesh.position.set(pos[0], pos[1], pos[2]);
+                mesh.rotation.set(rot[0], rot[1], rot[2]);
+                if (!wireframeMode) {
+                    const edges = new THREE.EdgesGeometry(geometry, 25);
+                    const line = new THREE.LineSegments(edges, edgeLineMaterial);
+                    mesh.add(line);
+                }
+                group.add(mesh);
+                return mesh;
+            }
+
+            if (partType === 'gear') {
+                // 1. Spur Gear Extruded Profile with 16 Teeth & Center Bore
+                const teeth = 16;
+                const outerR = 1.65;
+                const rootR = 1.32;
+                const shape = new THREE.Shape();
+
+                for (let i = 0; i < teeth; i++) {
+                    const baseAngle = (i / teeth) * Math.PI * 2;
+                    const step = (Math.PI * 2) / teeth;
+                    const a0 = baseAngle;
+                    const a1 = baseAngle + step * 0.22;
+                    const a2 = baseAngle + step * 0.32;
+                    const a3 = baseAngle + step * 0.68;
+                    const a4 = baseAngle + step * 0.78;
+
+                    if (i === 0) shape.moveTo(Math.cos(a0) * rootR, Math.sin(a0) * rootR);
+                    else shape.lineTo(Math.cos(a0) * rootR, Math.sin(a0) * rootR);
+                    shape.lineTo(Math.cos(a1) * rootR, Math.sin(a1) * rootR);
+                    shape.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+                    shape.lineTo(Math.cos(a3) * outerR, Math.sin(a3) * outerR);
+                    shape.lineTo(Math.cos(a4) * rootR, Math.sin(a4) * rootR);
+                }
+                shape.closePath();
+
+                // Center Bore Hole
+                const bore = new THREE.Path();
+                bore.absarc(0, 0, 0.48, 0, Math.PI * 2, true);
+                shape.holes.push(bore);
+
+                // 4 Weight-Reduction Holes
+                for (let k = 0; k < 4; k++) {
+                    const ang = (k * Math.PI) / 2 + Math.PI / 4;
+                    const hole = new THREE.Path();
+                    hole.absarc(Math.cos(ang) * 0.9, Math.sin(ang) * 0.9, 0.2, 0, Math.PI * 2, true);
+                    shape.holes.push(hole);
+                }
+
+                const gearGeo = new THREE.ExtrudeGeometry(shape, {
+                    depth: 0.55,
+                    bevelEnabled: true,
+                    bevelThickness: 0.04,
+                    bevelSize: 0.03,
+                    bevelSegments: 2
+                });
+                gearGeo.center();
+                addCadMesh(gearGeo, metalMaterial);
+
+                // Center Boss Hub
+                const hubShape = new THREE.Shape();
+                hubShape.absarc(0, 0, 0.72, 0, Math.PI * 2, false);
+                const hubHole = new THREE.Path();
+                hubHole.absarc(0, 0, 0.48, 0, Math.PI * 2, true);
+                hubShape.holes.push(hubHole);
+
+                const hubGeo = new THREE.ExtrudeGeometry(hubShape, {
+                    depth: 0.95,
+                    bevelEnabled: true,
+                    bevelThickness: 0.03,
+                    bevelSize: 0.03,
+                    bevelSegments: 2
+                });
+                hubGeo.center();
+                addCadMesh(hubGeo, accentMaterial);
+
+            } else if (partType === 'flange') {
+                // 2. High-Pressure Pipe Flange with 6 Bolt Holes & Raised Collar
+                const diskShape = new THREE.Shape();
+                diskShape.absarc(0, 0, 1.75, 0, Math.PI * 2, false);
+
+                const mainBore = new THREE.Path();
+                mainBore.absarc(0, 0, 0.65, 0, Math.PI * 2, true);
+                diskShape.holes.push(mainBore);
+
+                for (let i = 0; i < 6; i++) {
+                    const ang = (i / 6) * Math.PI * 2;
+                    const boltHole = new THREE.Path();
+                    boltHole.absarc(Math.cos(ang) * 1.35, Math.sin(ang) * 1.35, 0.16, 0, Math.PI * 2, true);
+                    diskShape.holes.push(boltHole);
+                }
+
+                const flangeGeo = new THREE.ExtrudeGeometry(diskShape, {
+                    depth: 0.35,
+                    bevelEnabled: true,
+                    bevelThickness: 0.03,
+                    bevelSize: 0.03,
+                    bevelSegments: 2
+                });
+                flangeGeo.rotateX(Math.PI / 2);
+                addCadMesh(flangeGeo, metalMaterial, [0, -0.25, 0]);
+
+                // Weld Neck Collar
+                const neckShape = new THREE.Shape();
+                neckShape.absarc(0, 0, 0.95, 0, Math.PI * 2, false);
+                const neckHole = new THREE.Path();
+                neckHole.absarc(0, 0, 0.65, 0, Math.PI * 2, true);
+                neckShape.holes.push(neckHole);
+
+                const neckGeo = new THREE.ExtrudeGeometry(neckShape, {
+                    depth: 1.05,
+                    bevelEnabled: true,
+                    bevelThickness: 0.04,
+                    bevelSize: 0.04,
+                    bevelSegments: 2
+                });
+                neckGeo.rotateX(-Math.PI / 2);
+                addCadMesh(neckGeo, accentMaterial, [0, -0.25, 0]);
+
+                // Sealing Gasket Groove Ring
+                const ringGeo = new THREE.TorusGeometry(0.98, 0.045, 12, 48);
+                ringGeo.rotateX(Math.PI / 2);
+                addCadMesh(ringGeo, darkMachinedMaterial, [0, -0.62, 0]);
+
+            } else if (partType === 'bracket') {
+                // 3. Heavy-Duty Ribbed L-Mounting Bracket
+                addCadMesh(new THREE.BoxGeometry(2.2, 0.32, 1.8), metalMaterial, [0.3, -0.85, 0]);
+                addCadMesh(new THREE.BoxGeometry(0.32, 2.1, 1.8), metalMaterial, [-0.65, 0.05, 0]);
+
+                // Two Structural Triangular Ribs
+                const ribShape = new THREE.Shape();
+                ribShape.moveTo(0, 0);
+                ribShape.lineTo(1.55, 0);
+                ribShape.lineTo(0, 1.65);
+                ribShape.closePath();
+
+                const ribGeo = new THREE.ExtrudeGeometry(ribShape, {
+                    depth: 0.16,
+                    bevelEnabled: false
+                });
+                addCadMesh(ribGeo, accentMaterial, [-0.5, -0.7, 0.52]);
+                addCadMesh(ribGeo, accentMaterial, [-0.5, -0.7, -0.68]);
+
+                // Cylindrical Mounting Bosses
+                const bossGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.42, 24);
+                addCadMesh(bossGeo, darkMachinedMaterial, [0.85, -0.82, 0.45]);
+                addCadMesh(bossGeo, darkMachinedMaterial, [0.85, -0.82, -0.45]);
+
+                const sideBossGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.42, 24);
+                sideBossGeo.rotateZ(Math.PI / 2);
+                addCadMesh(sideBossGeo, darkMachinedMaterial, [-0.65, 0.55, 0]);
+
+            } else {
+                // 4. Multi-Port Hydraulic Manifold Block
+                addCadMesh(new THREE.BoxGeometry(2.3, 1.5, 1.6), metalMaterial, [0, 0, 0]);
+
+                // Top Pressure Ports
+                const portGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.25, 24);
+                addCadMesh(portGeo, accentMaterial, [-0.6, 0.82, 0]);
+                addCadMesh(portGeo, accentMaterial, [0.6, 0.82, 0]);
+
+                // Front Valve Cartridge Bosses
+                const frontPortGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.22, 24);
+                frontPortGeo.rotateX(Math.PI / 2);
+                addCadMesh(frontPortGeo, darkMachinedMaterial, [-0.65, 0.1, 0.84]);
+                addCadMesh(frontPortGeo, darkMachinedMaterial, [0, 0.1, 0.84]);
+                addCadMesh(frontPortGeo, darkMachinedMaterial, [0.65, 0.1, 0.84]);
+
+                // Side Supply Fittings
+                const sidePortGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.25, 24);
+                sidePortGeo.rotateZ(Math.PI / 2);
+                addCadMesh(sidePortGeo, accentMaterial, [1.22, -0.2, 0]);
+                addCadMesh(sidePortGeo, accentMaterial, [-1.22, -0.2, 0]);
+            }
+
+            return group;
+        }
+
+        /**
+         * =====================================================================
+         * REUSABLE INTERACTIVE 3D CAD VIEWPORT CONTROLLER
+         * Mendukung mouse drag, touch drag, auto-rotate, preset kamera,
+         * wireframe toggle, dan auto-resize responsif.
+         * =====================================================================
+         */
+        class CADViewport3D {
+            constructor(canvasId) {
+                this.canvas = document.getElementById(canvasId);
+                this.scene = null;
+                this.camera = null;
+                this.renderer = null;
+                this.partGroup = null;
+                this.gridHelper = null;
+                this.currentType = 'gear';
+                this.wireframe = false;
+                this.autoRotate = true;
+                this.isDragging = false;
+                this.prevX = 0;
+                this.prevY = 0;
+                this.rotX = 0.45;
+                this.rotY = 0.65;
+                this.animId = null;
+                this.initialized = false;
+            }
+
+            init() {
+                if (this.initialized || !this.canvas || typeof THREE === 'undefined') return;
+                try {
+                    const container = this.canvas.parentElement;
+                    const width = container.clientWidth || 500;
+                    const height = container.clientHeight || 360;
+
+                    this.scene = new THREE.Scene();
+                    this.camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+                    this.camera.position.set(0, 0.8, 5.4);
+                    this.camera.lookAt(0, 0, 0);
+
+                    this.renderer = new THREE.WebGLRenderer({
+                        canvas: this.canvas,
+                        antialias: true,
+                        alpha: true
+                    });
+                    this.renderer.setSize(width, height, false);
+                    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+                    // Studio CAD Lighting Setup
+                    const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+                    this.scene.add(ambientLight);
+
+                    const keyLight = new THREE.DirectionalLight(0xe0f2fe, 1.15);
+                    keyLight.position.set(5, 7, 6);
+                    this.scene.add(keyLight);
+
+                    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.8);
+                    rimLight.position.set(-6, -3, -4);
+                    this.scene.add(rimLight);
+
+                    // CAD Floor Reference Grid
+                    this.gridHelper = new THREE.GridHelper(10, 20, 0x0284c7, 0x1e293b);
+                    this.gridHelper.position.y = -1.75;
+                    this.scene.add(this.gridHelper);
+
+                    this.bindPointerEvents();
+                    this.loadPart(this.currentType);
+                    this.initialized = true;
+                    this.animate();
+                } catch (err) {
+                    console.warn('WebGL tidak tersedia, fallback non-3D aktif.', err);
+                }
+            }
+
+            loadPart(partType) {
+                this.currentType = partType;
+                if (!this.scene) return;
+                if (this.partGroup) {
+                    this.scene.remove(this.partGroup);
+                }
+                this.partGroup = buildCADPartGroup(partType, this.wireframe);
+                this.partGroup.rotation.set(this.rotX, this.rotY, 0);
+                this.scene.add(this.partGroup);
+            }
+
+            setWireframe(enabled) {
+                this.wireframe = enabled;
+                this.loadPart(this.currentType);
+            }
+
+            setCameraPreset(view) {
+                this.autoRotate = false;
+                if (view === 'iso') {
+                    this.rotX = 0.45;
+                    this.rotY = 0.65;
+                } else if (view === 'front') {
+                    this.rotX = 0;
+                    this.rotY = 0;
+                } else if (view === 'top') {
+                    this.rotX = Math.PI / 2;
+                    this.rotY = 0;
+                } else if (view === 'side') {
+                    this.rotX = 0;
+                    this.rotY = Math.PI / 2;
+                }
+                if (this.partGroup) {
+                    this.partGroup.rotation.set(this.rotX, this.rotY, 0);
+                }
+            }
+
+            resize() {
+                if (!this.initialized || !this.canvas || !this.renderer || !this.camera) return;
+                const container = this.canvas.parentElement;
+                const width = container.clientWidth;
+                const height = container.clientHeight;
+                if (width > 0 && height > 0) {
+                    this.camera.aspect = width / height;
+                    this.camera.updateProjectionMatrix();
+                    this.renderer.setSize(width, height, false);
+                }
+            }
+
+            bindPointerEvents() {
+                const startDrag = (x, y) => {
+                    this.isDragging = true;
+                    this.prevX = x;
+                    this.prevY = y;
+                };
+                const moveDrag = (x, y) => {
+                    if (!this.isDragging) return;
+                    const dx = x - this.prevX;
+                    const dy = y - this.prevY;
+                    this.rotY += dx * 0.01;
+                    this.rotX += dy * 0.01;
+                    this.prevX = x;
+                    this.prevY = y;
+                    if (this.partGroup) {
+                        this.partGroup.rotation.set(this.rotX, this.rotY, 0);
+                    }
+                };
+                const endDrag = () => {
+                    this.isDragging = false;
+                };
+
+                // Mouse Listeners
+                this.canvas.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+                window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+                window.addEventListener('mouseup', endDrag);
+
+                // Touch Listeners for Mobile & Tablet
+                this.canvas.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 1) {
+                        startDrag(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                }, { passive: true });
+                this.canvas.addEventListener('touchmove', (e) => {
+                    if (this.isDragging && e.touches.length === 1) {
+                        e.preventDefault();
+                        moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                }, { passive: false });
+                this.canvas.addEventListener('touchend', endDrag);
+            }
+
+            animate() {
+                this.animId = requestAnimationFrame(() => this.animate());
+                if (this.partGroup && this.autoRotate && !this.isDragging) {
+                    this.rotY += 0.006;
+                    this.partGroup.rotation.set(this.rotX, this.rotY, 0);
+                }
+                if (this.renderer && this.scene && this.camera) {
+                    this.renderer.render(this.scene, this.camera);
+                }
+            }
+        }
+
+        /**
+         * =====================================================================
+         * STATE & UI CONTROLLERS
+         * =====================================================================
+         */
+        let activeDimFilter = 'all';
+        let activeSwFilter = 'all';
+        let heroViewer = null;
+        let modalViewer = null;
+        let currentZoom2D = 100;
+        let showDimLayer = true;
+        let showCenterLayer = true;
+
+        // Render Portfolio Cards based on active filters
+        function renderPortfolioGrid() {
+            const grid = document.getElementById('portfolioGrid');
+            const countText = document.getElementById('portfolioCountText');
+            const emptyState = document.getElementById('emptyPortfolioState');
+            if (!grid) return;
+
+            const filtered = PORTFOLIO_PARTS.filter(item => {
+                const matchDim = activeDimFilter === 'all' || item.dimension === activeDimFilter;
+                const matchSw = activeSwFilter === 'all' || item.software === activeSwFilter;
+                return matchDim && matchSw;
+            });
+
+            countText.textContent = `Menampilkan ${filtered.length} dari ${PORTFOLIO_PARTS.length} komponen desain`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(part => {
+                const swBadgeColor = part.software === 'CATIA V5'
+                    ? 'bg-blue-500/15 text-blue-300 border-blue-500/30'
+                    : part.software === 'AutoCAD'
+                        ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+                        : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+
+                const previewMarkup = part.dimension === '3D'
+                    ? generate3DThumbnailSVG(part.geometryType)
+                    : generate2DBlueprintSVG(part.blueprintType, part.partNo, part.title, false);
+
+                return `
+                    <article class="group rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500/60 shadow-sm hover:shadow-xl hover:shadow-sky-500/10 transition-all flex flex-col">
+                        <!-- Preview Box -->
+                        <div class="relative h-44 bg-[#0a192f] overflow-hidden border-b border-slate-200 dark:border-slate-800">
+                            <div class="w-full h-full group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
+                                ${previewMarkup}
+                            </div>
+                            <!-- Top Badges -->
+                            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-slate-950/80 text-white border border-slate-700">${part.dimension}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold backdrop-blur-sm border ${swBadgeColor}">${part.software}</span>
+                            </div>
+                            <span class="absolute bottom-2 right-2.5 px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-950/80 text-slate-300 border border-slate-700/80">${part.partNo}</span>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors leading-snug">
+                                    ${part.title}
+                                </h3>
+                                <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+                                    ${part.summary}
+                                </p>
+                            </div>
+
+                            <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                                <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                                    <span class="truncate">${part.material}</span>
+                                </div>
+                                <button type="button" data-open-part="${part.id}" class="open-inspector-btn w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-sky-600 dark:bg-slate-800 dark:hover:bg-sky-600 text-slate-800 hover:text-white dark:text-slate-200 dark:hover:text-white text-xs font-semibold transition-colors">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                    <span>Inspeksi ${part.dimension === '3D' ? 'Model 3D' : 'Blueprint 2D'}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Attach click listeners to open modal
+            document.querySelectorAll('.open-inspector-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const partId = btn.getAttribute('data-open-part');
+                    openCADInspectorModal(partId);
+                });
+            });
+        }
+
+        // Apply 2D Layer visibility and zoom inside Modal
+        function update2DInspectorView() {
+            const svgContainer = document.getElementById('modal2DSvgContainer');
+            if (!svgContainer) return;
+
+            svgContainer.style.transform = `scale(${currentZoom2D / 100})`;
+            document.getElementById('zoomLevelText').textContent = `${currentZoom2D}%`;
+
+            svgContainer.querySelectorAll('.cad-layer-dim').forEach(el => {
+                el.style.display = showDimLayer ? 'inline' : 'none';
+            });
+            svgContainer.querySelectorAll('.cad-layer-center').forEach(el => {
+                el.style.display = showCenterLayer ? 'inline' : 'none';
+            });
+
+            const dimBtn = document.getElementById('toggleDimLayerBtn');
+            dimBtn.textContent = `Dimensi: ${showDimLayer ? 'ON' : 'OFF'}`;
+            const centerBtn = document.getElementById('toggleCenterLayerBtn');
+            centerBtn.textContent = `Centerline: ${showCenterLayer ? 'ON' : 'OFF'}`;
+        }
+
+        // Open Interactive CAD Inspector Modal
+        function openCADInspectorModal(partId) {
+            const part = PORTFOLIO_PARTS.find(p => p.id === partId);
+            if (!part) return;
+
+            const modal = document.getElementById('cadModal');
+            document.getElementById('modalPartNo').textContent = part.partNo;
+            document.getElementById('modalDimensionBadge').textContent = part.dimension === '3D' ? '3D Solid Model' : '2D Technical Drawing';
+            document.getElementById('modalSoftwareBadge').textContent = part.software;
+            document.getElementById('modalTitle').textContent = part.title;
+
+            document.getElementById('specSoftware').textContent = part.software;
+            document.getElementById('specMaterial').textContent = part.material;
+            document.getElementById('specTolerance').textContent = part.tolerance;
+            document.getElementById('specProcess').textContent = part.process;
+            document.getElementById('specFormats').textContent = part.formats;
+            document.getElementById('specDescription').textContent = part.description;
+
+            const wrapper3D = document.getElementById('modal3DWrapper');
+            const wrapper2D = document.getElementById('modal2DWrapper');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+
+            if (part.dimension === '3D') {
+                wrapper2D.classList.add('hidden');
+                wrapper3D.classList.remove('hidden');
+
+                if (!modalViewer) {
+                    modalViewer = new CADViewport3D('modal3DCanvas');
+                }
+                if (!modalViewer.initialized) {
+                    modalViewer.init();
+                }
+                modalViewer.wireframe = false;
+                modalViewer.autoRotate = true;
+                document.getElementById('modalWireframeBtn').textContent = 'Wireframe: OFF';
+                document.getElementById('modalAutoRotateBtn').textContent = 'Rotasi: ON';
+
+                modalViewer.loadPart(part.geometryType);
+                setTimeout(() => modalViewer.resize(), 60);
+            } else {
+                wrapper3D.classList.add('hidden');
+                wrapper2D.classList.remove('hidden');
+
+                currentZoom2D = 100;
+                showDimLayer = true;
+                showCenterLayer = true;
+                const container = document.getElementById('modal2DSvgContainer');
+                container.innerHTML = generate2DBlueprintSVG(part.blueprintType, part.partNo, part.title, true);
+                update2DInspectorView();
+            }
+        }
+
+        function closeCADInspectorModal() {
+            const modal = document.getElementById('cadModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        /**
+         * =====================================================================
+         * INITIALIZATION ON WINDOW LOAD
+         * =====================================================================
+         */
+        window.onload = function () {
+            // 1. Initialize Hero Interactive 3D CAD Viewport
+            heroViewer = new CADViewport3D('hero3DCanvas');
+            heroViewer.init();
+
+            // 2. Render Portfolio Gallery
+            renderPortfolioGrid();
+
+            // 3. Hero Viewport Part Switcher Buttons
+            const heroPartMeta = {
+                gear: { file: 'CATIA_V5_VIEWPORT :: BY-CAT-001_SpurGear.CATPart', name: 'Spur Transmission Gear', mat: 'SCM415 Alloy Steel' },
+                flange: { file: 'CATIA_V5_VIEWPORT :: BY-CAT-002_PipeFlange.CATPart', name: 'High-Pressure Pipe Flange', mat: 'SUS 304 Stainless Steel' },
+                bracket: { file: 'CATIA_V5_VIEWPORT :: BY-CAT-003_LBracket.CATPart', name: 'Heavy-Duty L-Bracket', mat: 'S45C Carbon Steel' },
+                manifold: { file: 'CATIA_V5_VIEWPORT :: BY-CAT-004_Manifold.CATPart', name: 'Hydraulic Manifold Block', mat: 'Al 6061-T6 Anodized' }
+            };
+
+            document.querySelectorAll('.hero-part-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const type = btn.getAttribute('data-hero-part');
+                    document.querySelectorAll('.hero-part-btn').forEach(b => {
+                        b.className = 'hero-part-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-700/80 text-slate-300 hover:bg-slate-700 transition-colors';
+                    });
+                    btn.className = 'hero-part-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-600 text-white transition-colors';
+
+                    heroViewer.loadPart(type);
+                    document.getElementById('heroViewportTitle').textContent = heroPartMeta[type].file;
+                    document.getElementById('heroHudPartName').textContent = heroPartMeta[type].name;
+                    document.getElementById('heroHudMat').textContent = heroPartMeta[type].mat;
+                });
+            });
+
+            // Hero Wireframe Toggle
+            const heroWireframeBtn = document.getElementById('heroWireframeBtn');
+            heroWireframeBtn.addEventListener('click', () => {
+                const nextMode = !heroViewer.wireframe;
+                heroViewer.setWireframe(nextMode);
+                heroWireframeBtn.textContent = nextMode ? 'Mode: Wireframe CAD' : 'Mode: Solid + Edges';
+            });
+
+            // 4. Filter Buttons Logic
+            document.querySelectorAll('.dim-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeDimFilter = btn.getAttribute('data-filter-dim');
+                    document.querySelectorAll('.dim-filter-btn').forEach(b => {
+                        b.className = 'dim-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+                    });
+                    btn.className = 'dim-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-600 text-white shadow-sm transition-all';
+                    renderPortfolioGrid();
+                });
+            });
+
+            document.querySelectorAll('.sw-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeSwFilter = btn.getAttribute('data-filter-sw');
+                    document.querySelectorAll('.sw-filter-btn').forEach(b => {
+                        b.className = 'sw-filter-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+                    });
+                    btn.className = 'sw-filter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 dark:bg-slate-700 text-white transition-all';
+                    renderPortfolioGrid();
+                });
+            });
+
+            document.getElementById('resetFilterBtn').addEventListener('click', () => {
+                activeDimFilter = 'all';
+                activeSwFilter = 'all';
+                document.querySelector('[data-filter-dim="all"]').click();
+                document.querySelector('[data-filter-sw="all"]').click();
+            });
+
+            // 5. Modal Inspector Controls
+            document.getElementById('closeModalBtn').addEventListener('click', closeCADInspectorModal);
+            document.getElementById('cadModal').addEventListener('click', (e) => {
+                if (e.target.id === 'cadModal') closeCADInspectorModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeCADInspectorModal();
+            });
+
+            // Modal 3D Controls
+            document.querySelectorAll('.modal-cam-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (!modalViewer) return;
+                    modalViewer.setCameraPreset(btn.getAttribute('data-cam-view'));
+                    document.getElementById('modalAutoRotateBtn').textContent = 'Rotasi: OFF';
+                });
+            });
+
+            document.getElementById('modalWireframeBtn').addEventListener('click', (e) => {
+                if (!modalViewer) return;
+                const next = !modalViewer.wireframe;
+                modalViewer.setWireframe(next);
+                e.target.textContent = `Wireframe: ${next ? 'ON' : 'OFF'}`;
+            });
+
+            document.getElementById('modalAutoRotateBtn').addEventListener('click', (e) => {
+                if (!modalViewer) return;
+                modalViewer.autoRotate = !modalViewer.autoRotate;
+                e.target.textContent = `Rotasi: ${modalViewer.autoRotate ? 'ON' : 'OFF'}`;
+            });
+
+            // Modal 2D Controls
+            document.getElementById('toggleDimLayerBtn').addEventListener('click', () => {
+                showDimLayer = !showDimLayer;
+                update2DInspectorView();
+            });
+            document.getElementById('toggleCenterLayerBtn').addEventListener('click', () => {
+                showCenterLayer = !showCenterLayer;
+                update2DInspectorView();
+            });
+            document.getElementById('zoomIn2DBtn').addEventListener('click', () => {
+                currentZoom2D = Math.min(180, currentZoom2D + 20);
+                update2DInspectorView();
+            });
+            document.getElementById('zoomOut2DBtn').addEventListener('click', () => {
+                currentZoom2D = Math.max(80, currentZoom2D - 20);
+                update2DInspectorView();
+            });
+
+            // 6. Theme Toggle (Dark Workstation / Light Blueprint)
+            document.getElementById('themeToggleBtn').addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                const isDark = document.documentElement.classList.contains('dark');
+                showToast(isDark ? 'Mode Gelap CAD Workstation aktif.' : 'Mode Terang Blueprint aktif.');
+            });
+
+            // 7. Mobile Menu Toggle
+            const mobileMenu = document.getElementById('mobileMenu');
+            document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // 8. Copy Email Buttons
+            const emailAddress = document.getElementById('contactEmailText').textContent.trim();
+            document.getElementById('copyEmailHeroBtn').addEventListener('click', () => copyTextToClipboard(emailAddress));
+            document.getElementById('copyEmailContactBtn').addEventListener('click', () => copyTextToClipboard(emailAddress));
+
+            // 9. Contact Form Submission Handler
+            document.getElementById('contactForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('senderName').value.trim();
+                const projectType = document.getElementById('projectType').value;
+                if (!name) return;
+                showToast(`Terima kasih, ${name}! Pesan terkait "${projectType}" berhasil dikirim.`);
+                e.target.reset();
+            });
+
+            // 10. Responsive Resize Listener for 3D Canvases
+            window.addEventListener('resize', () => {
+                if (heroViewer) heroViewer.resize();
+                if (modalViewer) modalViewer.resize();
+            });
+        };
+    </script>
+</body>
+</html>`
